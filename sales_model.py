@@ -59,5 +59,5 @@ class SaleModel():
 if __name__ == '__main__':
     model = SaleModel()
     
-    sales = model.add_sale(11, 2, 16, 2, 'M-Pesa')
+    sales = model.add_sale(15, 2, 16, 29, 'M-Pesa')
     print(sales)
