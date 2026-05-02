@@ -1,17 +1,17 @@
 import mysql.connector
 from mysql.connector import pooling
-import os
+from config import Config
 
 db_config = {
-    "host": "localhost",
-    "user": "root",
-    "password": os.getenv('DB_PASSWORD'),
-    "database": "my_business"
+    "host": Config.DB_HOST,
+    "user": Config.DB_USER,
+    "password": Config.DB_PASSWORD,
+    "database": Config.DB_NAME
 }
 
 connection_pool = pooling.MySQLConnectionPool(
-    pool_name = "my_business_pool",
-    pool_size=5,
+    pool_name = Config.POOL_NAME,
+    pool_size=Config.DB_POOL_SIZE,
     **db_config
 )
 
