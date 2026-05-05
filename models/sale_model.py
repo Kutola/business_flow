@@ -29,7 +29,7 @@ class SaleModel(BaseModel):
             cursor.execute(sale_query, (product_id, customer_id, user_id, quantity_sold, payment_mode))
             
             conn.commit()
-            return True
+            print("sale added successful")
             
         except Exception as e:
             conn.rollback()
@@ -72,4 +72,4 @@ class SaleModel(BaseModel):
         # Sales are immutable - you never delete sale record
         raise NotImplementedError("Sales cannot be deleted. Use credit notes instead.")
                             
-        
+    

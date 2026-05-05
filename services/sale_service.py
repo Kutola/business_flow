@@ -33,7 +33,7 @@ class SaleService:
         if quantity_sold <= 0:
             return {
                 "success": False,
-                "message": "Quantity must be greater than zero."
+                "message": "Invalid quantity, it must be greater than zero."
             }
         
         valid_modes = ["Cash", "M-Pesa", "Credit"]
@@ -67,8 +67,9 @@ class SaleService:
             )
             return {
                 "success": False,
-                "message": f"Insufficient stock. "
-                           f"Available: {product['quantity_in_stock']} {product['unit']}"
+                "message": f"Insufficient stock.\n "
+                           f"You have only {product['quantity_in_stock']} {product['unit']} of "
+                           f"{product['name']} remaining."
             }
         
         # Layer 3 - Execute
