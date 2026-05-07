@@ -12,7 +12,7 @@ We are changing that. One duka at a time.
 
 ## The Problem
 
-7.4 million MSMEs operate in Kenya. Most of them cannot answer 
+More than 7 million MSMEs operate in Kenya. Most of them cannot answer 
 four basic questions at the end of a business day:
 
 - **The Stock Problem** — Do I have enough tomatoes, or am I 
@@ -80,7 +80,7 @@ business_flow/
 
 ```bash
 # Clone the repository
-git clone https://bitbucket.org/yourusername/business-flow.git
+git clone https://github.org/Kutola/business-flow.git
 cd business-flow
 
 # Create virtual environment
@@ -137,9 +137,8 @@ Mike Kutola — developer, journalist, and someone who has watched
 too many good businesses fail because they could not answer 
 simple questions about themselves.
 
-Mombasa, Kenya 🇰🇪
 
-[@Kutola_ on X](https://x.com/Kutola_)
+[@Mike_Kutola on X](https://x.com/Kutola_)
 
 ---
 
