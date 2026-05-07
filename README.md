@@ -80,7 +80,7 @@ business_flow/
 
 ```bash
 # Clone the repository
-git clone https://github.org/Kutola/business-flow.git
+git clone https://github.org//business-flow.git
 cd business-flow
 
 # Create virtual environment
