@@ -1,4 +1,4 @@
-from utils.logger import setup_logging, get_logger
+from utils.log_config import setup_logging, get_logger
 from services.report_service import ReportService
 
 setup_logging()
@@ -47,16 +47,3 @@ if __name__ == "__main__":
             )    
     else:
         print("All stock levels healthy.")        
-
-
-from models.sale_model import SaleModel
-
-sales = SaleModel()
-
-sales.add(
-    product_id=16,
-    customer_id=11,
-    user_id=16,
-    quantity_sold=9,
-    payment_mode='Credit',
-)

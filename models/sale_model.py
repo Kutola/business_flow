@@ -15,6 +15,7 @@ class SaleModel(BaseModel):
         user_id = kwargs.get('user_id')
         quantity_sold = kwargs.get('quantity_sold')
         payment_mode = kwargs.get('payment_mode')
+        new_quantity = kwargs.get('new_quantity')
 
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
@@ -28,8 +29,15 @@ class SaleModel(BaseModel):
             """
             cursor.execute(sale_query, (product_id, customer_id, user_id, quantity_sold, payment_mode))
             
+            # Update stock
+            stock_query = """
+                UPDATE products SET quantity_in_stock = %s
+                WHERE product_id = %s
+            """
+            cursor.execute(stock_query, (new_quantity, product_id))
+
             conn.commit()
-            print("sale added successful")
+            return True
             
         except Exception as e:
             conn.rollback()
@@ -45,7 +53,7 @@ class SaleModel(BaseModel):
         try:
             cursor.execute("SELECT * FROM sales")
             return cursor.fetchall()
-        except Exception as e:
+        except Exception:
             return []
         finally:    
             cursor.close()

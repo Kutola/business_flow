@@ -1,11 +1,9 @@
 from models.sale_model import SaleModel
+from models.customer_model import CustomerModel
 
-sales = SaleModel()
+customer = CustomerModel()
 
-sales.add(
-    product_id=17,
-    customer_id=11,
-    user_id=16,
-    quantity_sold=13,
-    payment_mode='M-Pesa',
-)
+customers = customer.update(14,
+                            name='Benbidii',
+                            phone='0733322298',
+                            status='Dormant')

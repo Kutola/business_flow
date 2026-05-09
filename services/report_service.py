@@ -1,5 +1,5 @@
 from models.report_model import ReportModel
-from utils.logger import get_logger
+from utils.log_config import get_logger
 from datetime import date, timedelta
 from config import Config
 

@@ -1,1 +1,1 @@
-from utils.logger import get_logger
+from utils.log_config import get_logger

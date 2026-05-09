@@ -58,7 +58,10 @@ class ProductModel(BaseModel):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
-            cursor.execute("SELECT * FROM Products")
+            cursor.execute("""
+                SELECT product_id, name, category, buying_price,
+                selling_price, quantity_in_stock, unit FROM products                      
+            """)
             return cursor.fetchall()
         except Exception:
             return []
@@ -71,7 +74,11 @@ class ProductModel(BaseModel):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
-            query = "SELECT * FROM products WHERE name = %s"
+            query = """
+                SELECT product_id, name, category, buying_price,
+                selling_price, quantity_in_stock, unit  FROM products
+                WHERE name = %s
+                """
             cursor.execute(query, (name,))
             return cursor.fetchone()
         except Exception:

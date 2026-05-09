@@ -6,15 +6,16 @@ class CustomerModel(BaseModel):
     def add(self, **kwargs):
         name = kwargs.get('name')
         phone = kwargs.get('phone')
+        status = kwargs.get('status')
         
         conn = get_connection()
         cursor = conn.cursor()
         try:
             query = """
-                INSERT INTO customers(name, phone, payment_mode)
+                INSERT INTO customers(name, phone, status)
                 VALUES (%s, %s, %s)
             """
-            values = (name, phone, payment_mode)
+            values = (name, phone, status)
             cursor.execute(query, values)
             conn.commit()
             return True

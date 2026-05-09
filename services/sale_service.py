@@ -1,4 +1,4 @@
-from utils.logger import get_logger
+from utils.log_config import get_logger
 from models.sale_model import SaleModel
 from models.product_model import ProductModel
 
@@ -115,4 +115,5 @@ class SaleService:
     def get_all_sales(self):
         sales = self.sale_model.get_all()
         logger.debug("Sales_retrieved", count=len(sales))
+        return sales
         
