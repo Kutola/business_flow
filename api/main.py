@@ -5,7 +5,9 @@ from utils.log_config import setup_logging, get_logger
 from api.routes import products, sales, customers, reports
 import traceback
 from fastapi import Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
+
 
 # Initialize logging
 setup_logging()
@@ -17,6 +19,10 @@ app = FastAPI(
     description="Inventory and sales management for Kenyan MSMEs",
     version="2.0.0"
 )
+
+@app.get("/app", tags=['UI'])
+def serve_ui():
+    return FileResponse("index.html")
 
 # Register routes
 app.include_router(products.router, prefix="/products", tags=["Products"])

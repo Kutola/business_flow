@@ -4,6 +4,8 @@ import bcrypt
 from models.base_model import BaseModel
 
 class UserModel(BaseModel):
+
+    # Add a new user
     def add(self, **kwargs):
         name = kwargs.get('name')
         role = kwargs.get('role')
@@ -41,7 +43,8 @@ class UserModel(BaseModel):
         finally: 
             cursor.close()
             conn.close()     
-
+    
+    #  Check the details of all the customers
     def get_all(self):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
@@ -53,14 +56,13 @@ class UserModel(BaseModel):
         finally:
             cursor.close()
             conn.close()     
-
+    
+    # Update customer details
     def update(self, id: int, **kwargs):
         conn = get_connection()
         cursor = conn.cursor()
         try:
-            fields = ", ".join(
-                f"{key} = %s" for key in kwargs.keys()
-            )
+            fields = ", ".join(f"{key} = %s" for key in kwargs.keys())
             values = list(kwargs.values()) + [id]
             cursor.execute(
                 f"UPDATE users SET {fields} "
@@ -81,8 +83,4 @@ class UserModel(BaseModel):
         "because they are linked to sales")        
             
 
-if __name__ == "__main__":
-    model = UserModel()
 
-    user = model.delete(16)
-    print(user)         

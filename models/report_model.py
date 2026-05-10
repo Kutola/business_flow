@@ -2,6 +2,8 @@ from database.connection import get_connection
 from models.base_model import BaseModel
 
 class ReportModel(BaseModel):
+
+    # Daily sales report
     def daily_summary(self):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
@@ -98,7 +100,8 @@ class ReportModel(BaseModel):
                 LIMIT 1        
             """        
             cursor.execute(query)
-            return cursor.fetchone()
+            best_selling = cursor.fetchone()
+            return best_selling
         except Exception as e:
             return None
         finally:

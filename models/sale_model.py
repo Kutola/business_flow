@@ -3,9 +3,9 @@ from models.base_model import BaseModel
 
 
 class SaleModel(BaseModel):
+    # Add a sale
     def add(self, **kwargs):
         """
-        Pure database operation
         Receives validated data from service layer.
         Executes atomic transaction.
         Returns True on success, False on failure

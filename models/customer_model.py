@@ -3,6 +3,8 @@ import mysql.connector
 from models.base_model import BaseModel
 
 class CustomerModel(BaseModel):
+
+    # Add a new customer
     def add(self, **kwargs):
         name = kwargs.get('name')
         phone = kwargs.get('phone')
@@ -21,7 +23,7 @@ class CustomerModel(BaseModel):
             return True
         except mysql.connector.IntegrityError:
             return False
-        except Exception as e:
+        except Exception:
             return False
         finally:
             cursor.close()
@@ -56,9 +58,7 @@ class CustomerModel(BaseModel):
         conn = get_connection()
         cursor = conn.cursor()
         try:
-            fields = ", ".join(
-                f"{key} = %s" for key in kwargs.keys()
-            )        
+            fields = ", ".join(f"{key} = %s" for key in kwargs.keys())        
             values = list(kwargs.values()) + [id]
             cursor.execute(
                 f"UPDATE customers SET {fields} "
@@ -76,11 +76,5 @@ class CustomerModel(BaseModel):
         raise NotImplementedError(
             "You cannot delete customer"
         )          
-
-if __name__ == "__main__":
-    model = CustomerModel()
-
-    my_customer = model.get_all()
-    print(my_customer)
 
 

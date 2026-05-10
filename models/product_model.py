@@ -3,7 +3,7 @@ import mysql.connector
 from models.base_model import BaseModel
 
 class ProductModel(BaseModel):
-    # Adding a product details in Products table
+    # Add new product
     def add(self, **kwargs):
         name = kwargs.get('name')
         category = kwargs.get('category')
@@ -26,7 +26,6 @@ class ProductModel(BaseModel):
             conn.commit()
             return True
         except mysql.connector.IntegrityError:
-            print("SQL connector error")
             return False
         except Exception as e:
             print(f"ERROR: {e}")
@@ -34,7 +33,8 @@ class ProductModel(BaseModel):
         finally:
             cursor.close()
             conn.close()
-
+    
+    # Check details of a single product
     def get_by_id(self, product_id):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
@@ -53,7 +53,7 @@ class ProductModel(BaseModel):
             cursor.close()
             conn.close()
         
-
+    # Check all products
     def get_all(self):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
@@ -92,9 +92,7 @@ class ProductModel(BaseModel):
         conn = get_connection()
         cursor = conn.cursor()
         try:
-            fields = ", ".join(
-                f"{key} = %s" for key in kwargs.keys()
-            )
+            fields = ", ".join(f"{key} = %s" for key in kwargs.keys())
             values = list(kwargs.values()) + [id]
             cursor.execute(
                 f"UPDATE products SET {fields} "
@@ -117,10 +115,3 @@ class ProductModel(BaseModel):
         cursor.close()
         conn.close()
         print(f"Product ID {product_id} has been successfully deleted")
-                
-
-if __name__ == "__main__":
-    model = ProductModel()
-
-    my_product = model.get_by_id(11)
-    print(my_product)

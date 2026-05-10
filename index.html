@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Flow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            color: #1a202c;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            background: #1a365d;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header .date {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            padding: 20px 16px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+        }
+
+        /* Form elements */
+        select, input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            color: #1a202c;
+            background: white;
+            appearance: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input:focus {
+            border-color: #1a365d;
+        }
+
+        /* Quantity control */
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 2px solid #1a365d;
+            background: white;
+            color: #1a365d;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+            flex-shrink: 0;
+        }
+
+        .qty-btn:active {
+            background: #1a365d;
+            color: white;
+            transform: scale(0.95);
+        }
+
+        .qty-display {
+            flex: 1;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a365d;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        /* Payment mode buttons */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .payment-btn {
+            padding: 14px 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background: white;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+        }
+
+        .payment-btn.selected {
+            border-color: #1a365d;
+            background: #1a365d;
+            color: white;
+        }
+
+        .payment-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Main action button */
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            background: #2f855a;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            background: #276749;
+        }
+
+        .btn-primary:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        /* Today screen */
+        .profit-box {
+            background: linear-gradient(135deg, #2f855a, #276749);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .profit-label {
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .profit-amount {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a365d;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        /* Stock screen */
+        .stock-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0f4f8;
+            gap: 14px;
+        }
+
+        .stock-item:last-child {
+            border-bottom: none;
+        }
+
+        .stock-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-red { background: #e53e3e; }
+        .dot-yellow { background: #d69e2e; }
+        .dot-green { background: #38a169; }
+
+        .stock-name {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .stock-qty {
+            font-size: 15px;
+            font-weight: 700;
+            color: #4a5568;
+        }
+
+        .stock-unit {
+            font-size: 12px;
+            color: #a0aec0;
+            margin-left: 4px;
+        }
+
+        /* Alert banner */
+        .alert {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #c53030;
+            font-weight: 500;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1a365d;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            white-space: nowrap;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success { background: #2f855a; }
+        .toast.error { background: #c53030; }
+
+        /* Bottom navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-item {
+            padding: 12px 8px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: none;
+            background: none;
+        }
+
+        .nav-item.active .nav-icon {
+            transform: scale(1.15);
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            display: block;
+            transition: transform 0.15s;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #a0aec0;
+            margin-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item.active .nav-label {
+            color: #1a365d;
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e2e8f0;
+            border-top-color: #1a365d;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Section title */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Business Flow</h1>
+        <span class="date" id="header-date"></span>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- SCREEN 1: UZA (Sell) -->
+    <div class="screen active" id="screen-uza">
+        <p class="section-title">Uza / Sell</p>
+
+        <div class="card">
+            <p class="card-title">Chagua Bidhaa</p>
+            <select id="product-select">
+                <option value="">Pakia bidhaa...</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <p class="card-title">Idadi / Quantity</p>
+            <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <div class="qty-display" id="qty-display">1</div>
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <p class="card-title">Malipo / Payment</p>
+            <div class="payment-grid">
+                <button class="payment-btn selected" 
+                        onclick="selectPayment('Cash', this)">
+                    💵 Cash
+                </button>
+                <button class="payment-btn" 
+                        onclick="selectPayment('M-Pesa', this)">
+                    📱 M-Pesa
+                </button>
+                <button class="payment-btn" 
+                        onclick="selectPayment('Credit', this)">
+                    📋 Credit
+                </button>
+            </div>
+        </div>
+
+        <button class="btn-primary" onclick="processSale()" id="sell-btn">
+            🛒 SELL
+        </button>
+    </div>
+
+    <!-- SCREEN 2: HISA (Stock) -->
+    <div class="screen" id="screen-hisa">
+        <p class="section-title">Hisa Yangu / My Stock</p>
+        <div id="alerts-container"></div>
+        <div class="card">
+            <div id="stock-list">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    Inapakia...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: LEO (Today) -->
+    <div class="screen" id="screen-leo">
+        <p class="section-title">Leo / Today</p>
+
+        <div class="profit-box" id="profit-box">
+            <p class="profit-label">FAIDA YA LEO</p>
+            <p class="profit-amount" id="profit-amount">KSh 0</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p class="stat-value" id="revenue-amount">0</p>
+                <p class="stat-label">Mauzo</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-value" id="cost-amount">0</p>
+                <p class="stat-label">Gharama</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-value" id="transactions-count">0</p>
+                <p class="stat-label">Wateja</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-value" id="best-product">—</p>
+                <p class="stat-label">Bidhaa Bora</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showScreen('uza', this)">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-label">UZA</span>
+        </button>
+        <button class="nav-item" onclick="showScreen('hisa', this)">
+            <span class="nav-icon">📦</span>
+            <span class="nav-label">HISA</span>
+        </button>
+        <button class="nav-item" onclick="showScreen('leo', this)">
+            <span class="nav-icon">📊</span>
+            <span class="nav-label">LEO</span>
+        </button>
+    </nav>
+
+    <script>
+        // ── Configuration ──────────────────────────────
+        const API = 'http://127.0.0.1:8000';
+        const DEFAULT_USER_ID = 16;    // Kamau's user ID
+        const DEFAULT_CUSTOMER_ID = 8; // Walk-in customer ID
+        const LOW_STOCK_THRESHOLD = 10;
+
+        // ── State ──────────────────────────────────────
+        let quantity = 1;
+        let selectedPayment = 'Cash';
+        let products = [];
+
+        // ── Initialise ─────────────────────────────────
+        document.addEventListener('DOMContentLoaded', () => {
+            setHeaderDate();
+            loadProducts();
+        });
+
+        function setHeaderDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'short', 
+                day: 'numeric', 
+                month: 'short' 
+            };
+            document.getElementById('header-date').textContent =
+                now.toLocaleDateString('sw-KE', options);
+        }
+
+        // ── Navigation ─────────────────────────────────
+        function showScreen(name, navEl) {
+            document.querySelectorAll('.screen')
+                    .forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item')
+                    .forEach(n => n.classList.remove('active'));
+
+            document.getElementById(`screen-${name}`)
+                    .classList.add('active');
+            navEl.classList.add('active');
+
+            if (name === 'hisa') loadStock();
+            if (name === 'leo')  loadToday();
+        }
+
+        // ── Toast ──────────────────────────────────────
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ── UZA Screen ─────────────────────────────────
+        async function loadProducts() {
+            try {
+                const res = await fetch(`${API}/products/`);
+                const data = await res.json();
+                products = data.products;
+
+                const select = document.getElementById('product-select');
+                select.innerHTML = 
+                    '<option value="">-- Chagua bidhaa --</option>';
+
+                products.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p.product_id;
+                    option.textContent = 
+                        `${p.name} (${p.quantity_in_stock} ${p.unit})`;
+                    select.appendChild(option);
+                });
+            } catch (err) {
+                showToast('Hitilafu ya mtandao', 'error');
+            }
+        }
+
+        function changeQty(delta) {
+            quantity = Math.max(1, quantity + delta);
+            document.getElementById('qty-display').textContent = quantity;
+        }
+
+        function selectPayment(mode, btn) {
+            selectedPayment = mode;
+            document.querySelectorAll('.payment-btn')
+                    .forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        async function processSale() {
+            const productId = document.getElementById('product-select').value;
+
+            if (!productId) {
+                showToast('Chagua bidhaa kwanza', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('sell-btn');
+            btn.disabled = true;
+            btn.textContent = 'Inafanya kazi...';
+
+            try {
+                const res = await fetch(`${API}/sales/`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        product_id: parseInt(productId),
+                        customer_id: DEFAULT_CUSTOMER_ID,
+                        user_id: DEFAULT_USER_ID,
+                        quantity_sold: quantity,
+                        payment_mode: selectedPayment
+                    })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    showToast(`✓ Imeuzwa! ${data.remaining_stock} imebaki`);
+                    // Reset form
+                    quantity = 1;
+                    document.getElementById('qty-display').textContent = '1';
+                    document.getElementById('product-select').value = '';
+                    loadProducts(); // refresh stock levels in dropdown
+                } else {
+                    showToast(data.detail || 'Imeshindwa', 'error');
+                }
+            } catch (err) {
+                showToast('Hitilafu ya mtandao', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🛒 UZA';
+            }
+        }
+
+        // ── HISA Screen ────────────────────────────────
+        async function loadStock() {
+            const list = document.getElementById('stock-list');
+            const alertsContainer = 
+                document.getElementById('alerts-container');
+
+            list.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>Inapakia...
+                </div>`;
+            alertsContainer.innerHTML = '';
+
+            try {
+                const res = await fetch(`${API}/products/`);
+                const data = await res.json();
+
+                // Show alerts for low stock
+                const lowStock = data.products.filter(
+                    p => p.quantity_in_stock <= LOW_STOCK_THRESHOLD
+                );
+
+                lowStock.forEach(p => {
+                    alertsContainer.innerHTML += `
+                        <div class="alert">
+                            ⚠️ ${p.name} imebaki 
+                            ${p.quantity_in_stock} ${p.unit} tu!
+                        </div>`;
+                });
+
+                // Render stock list
+                if (data.products.length === 0) {
+                    list.innerHTML = 
+                        '<p style="text-align:center;color:#a0aec0">Hakuna bidhaa</p>';
+                    return;
+                }
+
+                list.innerHTML = data.products
+                    .sort((a, b) => a.quantity_in_stock - b.quantity_in_stock)
+                    .map(p => {
+                        const dotClass = 
+                            p.quantity_in_stock <= 5 ? 'dot-red' :
+                            p.quantity_in_stock <= LOW_STOCK_THRESHOLD ? 
+                                'dot-yellow' : 'dot-green';
+                        return `
+                            <div class="stock-item">
+                                <div class="stock-dot ${dotClass}"></div>
+                                <span class="stock-name">${p.name}</span>
+                                <span>
+                                    <span class="stock-qty">
+                                        ${p.quantity_in_stock}
+                                    </span>
+                                    <span class="stock-unit">
+                                        ${p.unit}
+                                    </span>
+                                </span>
+                            </div>`;
+                    }).join('');
+
+            } catch (err) {
+                list.innerHTML = 
+                    '<p style="color:#c53030">Hitilafu ya mtandao</p>';
+            }
+        }
+
+        // ── LEO Screen ─────────────────────────────────
+        async function loadToday() {
+            try {
+                const res = await fetch(`${API}/reports/daily`);
+                const data = await res.json();
+
+                document.getElementById('profit-amount').textContent =
+                    `KSh ${(data.gross_profit || 0).toLocaleString()}`;
+                document.getElementById('revenue-amount').textContent =
+                    `KSh ${(data.total_revenue || 0).toLocaleString()}`;
+                document.getElementById('cost-amount').textContent =
+                    `KSh ${(data.total_cost || 0).toLocaleString()}`;
+                document.getElementById('transactions-count').textContent =
+                    data.total_transactions || 0;
+
+            } catch (err) {
+                showToast('Hitilafu ya ripoti', 'error');
+            }
+            try {
+                const bestRes = await fetch('${API}/reports/daily');
+                // For now show first product sold today
+                // then we'll wire best_selling endpoint next
+            } catch(e) {}
+        }
+    </script>
+</body>
+</html>
